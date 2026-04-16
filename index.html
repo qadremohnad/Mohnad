@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohnad Al_kadri | مهندس مدني وتقني</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Google Fonts: Cairo + Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F5F7FA;
+            --text-primary: #1A1F36;
+            --text-secondary: #5A6A7E;
+            --text-muted: #8A99B0;
+            --border-light: #E4E9F2;
+            --accent-blue: #0A66C2;
+            --accent-blue-light: #E8F0FE;
+            --accent-green: #2E7D32;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Cairo', sans-serif;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 24px;
+        }
+
+        .profile-card {
+            background: var(--bg-primary);
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            margin-bottom: 24px;
+            border: 1px solid var(--border-light);
+        }
+
+        /* رأس البطاقة مع صورة الخلفية بدل المستطيل الأزرق */
+        .card-header {
+            height: 100px;
+            position: relative;
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            /* هنا تم استبدال التدرج اللوني بالصورة mm */
+            background-image: url('mm');
+        }
+
+        .profile-pic-wrapper {
+            position: relative;
+            margin-top: -50px;
+            padding: 0 24px;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--bg-primary);
+            background: var(--bg-primary);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-content {
+            padding: 20px 28px 32px;
+        }
+
+        .name {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .headline {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--accent-blue);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .headline span {
+            background: var(--accent-blue-light);
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 13px;
+            color: var(--accent-blue);
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .location i {
+            width: 16px;
+            color: var(--text-muted);
+        }
+
+        .bio {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 28px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #004182;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            color: var(--text-primary);
+            padding: 10px 20px;
+            border-radius: 28px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-secondary);
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .section {
+            background: var(--bg-primary);
+            border-radius: 20px;
+            padding: 24px 28px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--accent-blue-light);
+        }
+
+        .section-title i {
+            color: var(--accent-blue);
+            font-size: 20px;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-tag {
+            background: var(--bg-secondary);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            border: 1px solid var(--border-light);
+            transition: all 0.2s;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent-blue-light);
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .exp-item {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 16px;
+        }
+
+        .exp-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: var(--accent-blue);
+        }
+
+        .exp-content {
+            flex: 1;
+        }
+
+        .exp-title {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .exp-org {
+            font-size: 14px;
+            color: var(--accent-blue);
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .exp-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .hobbies-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .hobby-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            background: var(--bg-secondary);
+            padding: 8px 18px;
+            border-radius: 30px;
+        }
+
+        .hobby-item i {
+            color: var(--accent-blue);
+            font-size: 16px;
+        }
+
+        .quote-section {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 28px;
+            text-align: center;
+            border-right: 4px solid var(--accent-blue);
+            margin-bottom: 24px;
+        }
+
+        .quote-text {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .quote-text i {
+            color: var(--accent-blue);
+            margin: 0 8px;
+        }
+
+        .footer-note {
+            text-align: center;
+            padding: 24px;
+            color: var(--text-muted);
+            font-size: 14px;
+            border-top: 1px solid var(--border-light);
+            margin-top: 16px;
+        }
+
+        .quran-verse {
+            font-family: 'Cairo', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #E8F5E9;
+            color: #2E7D32;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-right: 10px;
+        }
+
+        .divider {
+            width: 4px;
+            height: 4px;
+            background: var(--text-muted);
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 8px;
+        }
+
+        .highlight-text {
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: var(--bg-secondary);
+            padding: 16px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid var(--border-light);
+            transition: transform 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-blue);
+        }
+
+        .feature-card i {
+            font-size: 24px;
+            color: var(--accent-blue);
+            margin-bottom: 8px;
+        }
+
+        .feature-card h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 16px;
+                margin: 20px auto;
+            }
+            .name {
+                font-size: 24px;
+            }
+            .profile-content {
+                padding: 16px 20px 24px;
+            }
+            .section {
+                padding: 20px;
+            }
+            .exp-item {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- البطاقة الرئيسية -->
+        <div class="profile-card">
+            <!-- المستطيل العلوي: تم استبدال التدرج اللوني بالصورة "mm" -->
+            <div class="card-header"></div>
+            <div class="profile-pic-wrapper">
+                <div class="profile-pic">
+                    <!-- الصورة الشخصية (ضع مسار الصورة المناسب) -->
+                    <img src="profile.jpg" alt="Mohnad Al_kadri">
+                </div>
+            </div>
+            <div class="profile-content">
+                <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px;">
+                    <h1 class="name" style="margin-bottom: 0;">Mohnad Al_kadri</h1>
+                    <span class="status-badge">
+                        <i class="fas fa-circle" style="font-size: 8px;"></i>
+                        online   
+                    </span>
+                </div>
+                <div class="headline">
+                    Civil Engineer | IT Engineer
+                    <span>IT & Civil student</span>
+                </div>
+                <div class="location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>دمشق، سوريا</span>
+                    <span class="divider"></span>
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>20 My age</span>
+                </div>
+                <div class="bio">
+                    <i class="fas fa-quote-right" style="color: var(--accent-blue); opacity: 0.6; margin-left: 8px; font-size: 12px;"></i>
+                    طالب هندسة مدنية شغوف بمجال تكنولوجيا المعلومات، أجمع بين الدقة الهندسية والإبداع التقني لتطوير حلول ذكية. 
+                    أؤمن بأن تكامل الهندسة مع البرمجة يفتح آفاقًا جديدة للابتكار والإبداع.
+                </div>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-hard-hat"></i>
+                        <h4>الهندسة المدنية</h4>
+                        <p>تصميم إنشائي · إدارة مشاريع</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-code"></i>
+                        <h4>تطوير البرمجيات</h4>
+                        <p>Python · JavaScript · تطبيقات ويب</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-search"></i>
+                        <h4>تحليل المعلومات</h4>
+                        <p>OSINT · تحليل بيانات · شبكات</p>
+                    </div>
+                </div>
+
+                <div class="contact-buttons" style="margin-top: 24px;">
+                    <a href="https://wa.me/963981733603" target="_blank" class="btn-primary">
+                        <i class="fab fa-whatsapp"></i> واتساب
+                    </a>
+                    <a href="https://t.me/IV_l_I" target="_blank" class="btn-outline">
+                        <i class="fab fa-telegram"></i> تيليغرام
+                    </a>
+                    <a href="tel:0981733603" class="btn-outline">
+                        <i class="fas fa-phone-alt"></i> اتصل بي
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-code"></i>
+                <span>المهارات التقنية</span>
+            </div>
+            <div class="skills-grid">
+                <span class="skill-tag"><i class="fas fa-database" style="margin-left: 6px; font-size: 12px;"></i>OSINT & تحليل بيانات</span>
+                <span class="skill-tag"><i class="fas fa-network-wired" style="margin-left: 6px; font-size: 12px;"></i>شبكات (Network)</span>
+                <span class="skill-tag"><i class="fas fa-paint-brush" style="margin-left: 6px; font-size: 12px;"></i>تحرير الصور / تصميم</span>
+                <span class="skill-tag"><i class="fas fa-terminal" style="margin-left: 6px; font-size: 12px;"></i>Python / JavaScript</span>
+                <span class="skill-tag"><i class="fas fa-globe" style="margin-left: 6px; font-size: 12px;"></i>HTML5 & CSS3</span>
+                <span class="skill-tag"><i class="fas fa-tasks" style="margin-left: 6px; font-size: 12px;"></i>إدارة مشاريع</span>
+                <span class="skill-tag"><i class="fas fa-mobile-alt" style="margin-left: 6px; font-size: 12px;"></i> تحليل أحداث للأنمي والقصص</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-briefcase"></i>
+                <span>نبذة عني</span>
+            </div>
+            <div class="exp-item">
+                <div class="exp-icon"><i class="fas fa-hard-hat"></i></div>
+                <div class="exp-content">
+                    <div class="exp-title">مهندس مدني (طالب / متدرب)</div>
+                    <div class="exp-org">جامعة دمشق | كلية الهندسة المدنية</div>
+                    <div class="exp-desc">
+                        دراسة في التصميم الإنشائي، مواد البناء، وإدارة المشاريع الهندسية. 
+                        شغف بالاستدامة والتخطيط العمراني. اهدف للعمل على مشاريع تطبيقية تجمع بين النظرية والتطبيق العملي.
+                    </div>
+                </div>
+            </div>
+            <div class="exp-item">
+                <div class="exp-icon"><i class="fas fa-laptop-code"></i></div>
+                <div class="exp-content">
+                    <div class="exp-title">مهتم بمجال البرمجيات وتقانة المعلومات</div>
+                    <div class="exp-org">مشاريع مستقلة + شغف تقني</div>
+                    <div class="exp-desc">
+                       اهدف إلى بناء تطبيقات ويب تفاعلية، أتمتة المهام الروتينية، وتحليل المعلومات مفتوحة المصدر (OSINT). 
+                        أسعى لدمج الحلول التقنية الذكية مع الاحتياجات الهندسية لخلق قيمة مضافة.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-heart"></i>
+                <span>الاهتمامات الشخصية</span>
+            </div>
+            <div class="hobbies-list">
+                <div class="hobby-item"><i class="fas fa-code"></i> البرمجة والتطوير</div>
+                <div class="hobby-item"><i class="fas fa-tv"></i> الأنمي والتقنيات البصرية</div>
+                <div class="hobby-item"><i class="fas fa-drafting-compass"></i> التصميم الهندسي</div>
+                <div class="hobby-item"><i class="fas fa-book"></i> القراءة التقنية</div>
+                <div class="hobby-item"><i class="fas fa-robot"></i> الذكاء الاصطناعي</div>
+                <div class="hobby-item"><i class="fas fa-camera"></i> التصوير المعماري</div>
+            </div>
+        </div>
+
+        <div class="quote-section">
+            <div class="quote-text">
+                <i class="fas fa-quote-right"></i> 
+                بالهندسة نشيد الصروح، وبالبرمجة نشيد العقول 
+                <i class="fas fa-quote-left"></i>
+            </div>
+            <div style="margin-top: 12px; font-size: 13px; color: var(--text-muted);">
+                هندسة مدنية × تكنولوجيا المعلومات — جسر نحو مستقبل أكثر ذكاءً
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <div class="quran-verse">
+                ﴿ وَتَوَفَّنَا مَعَ الْأَبْرَارِ ﴾
+            </div>
+            <div style="margin-top: 12px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                <span><i class="fas fa-envelope" style="margin-left: 6px;"></i> mohnad.al.kadri0@gmail.com</span>
+                <span><i class="fas fa-map-pin" style="margin-left: 6px;"></i> دمشق · سوريا</span>
+            </div>
+            <div style="margin-top: 16px; font-size: 12px; opacity: 0.7;">
+                <i class="fas fa-sync-alt"></i> آخر تحديث: 2026
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            console.log("✅ تم استبدال المستطيل العلوي بالصورة mm بنجاح");
+        })();
+    </script>
+</body>
+</html>
